@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Сумма счета -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Сумма счета"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etBill"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="numberDecimal"
+            android:hint="0.00" />
+
+        <!-- Процент чаевых -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Процент чаевых (5–30%)"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etTipPercent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:text="15" />
+
+        <!-- Количество человек -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Количество человек "
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etPeople"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:text="1" />
+
+        <!-- Выбор округления -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Округление чаевых:"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/rgRounding"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <RadioButton
+                android:id="@+id/rbFloor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="В меньшую сторону"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/rbCeil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="В большую сторону" />
+
+            <RadioButton
+                android:id="@+id/rbRound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="До ближайшего целого" />
+        </RadioGroup>
+
+        <!-- Кнопка -->
+        <Button
+            android:id="@+id/btnCalculate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Выполнить"
+            android:backgroundTint="#FFFF7F50"/>
+
+        <!-- Результаты (три отдельных поля) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Сумма чаевых:"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTipResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Общая сумма:"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTotalResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="На каждого:"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPerPersonResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textSize="20sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
